@@ -134,6 +134,19 @@ async function dockAllCameraViews() {
   }
 }
 
+async function dockCamerasForEveryone() {
+  if (!game.user?.isGM) return;
+
+  // Dock on the GM's own screen first
+  await dockAllCameraViews();
+
+  // Broadcast to all other connected clients (Foundry sockets do not echo back to the sender)
+  game.socket?.emit(SOCKET_NAME, {
+    action: "dockCameras",
+    senderId: game.user.id
+  });
+}
+
 function isTheatreCustomFontsEnabled() {
   try {
     return Boolean(game.settings.get(MODULE_ID, "enableTheatreCustomFonts"));
@@ -309,11 +322,13 @@ Hooks.once("ready", async function () {
   applyStyleToggles();
   await applyAlwaysMicrophone();
 
-  // Listen for GM-triggered camera pop-out broadcasts
+  // Listen for GM-triggered camera pop-out and dock broadcasts
   game.socket?.on(SOCKET_NAME, (payload) => {
     if (!game.settings.get(MODULE_ID, "enablePopoutCameras")) return;
     if (payload?.action === "popoutCameras") {
       popoutAllCameraViews();
+    } else if (payload?.action === "dockCameras") {
+      dockAllCameraViews();
     }
   });
 
@@ -388,6 +403,17 @@ Hooks.on("getSceneControlButtons", (controls) => {
         visible: Boolean(game.user?.isGM),
         onChange: () => {
           popoutCamerasForEveryone();
+        }
+      },
+      dockAllUsersCameras: {
+        name: "dockAllUsersCameras",
+        title: "Return Cameras to Bar for All Users (GM)",
+        icon: "fa-solid fa-users-rectangle",
+        order: 4,
+        button: true,
+        visible: Boolean(game.user?.isGM),
+        onChange: () => {
+          dockCamerasForEveryone();
         }
       }
     }
