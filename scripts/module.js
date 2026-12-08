@@ -5,13 +5,14 @@ let defaultNotifyDuration = 20000;
 function applyStyleToggles() {
   const horizontalScenes = game.settings.get(MODULE_ID, "enableHorizontalScenes");
   const bottomNotifications = game.settings.get(MODULE_ID, "enableBottomNotifications");
+  const notifySeconds = Number(game.settings.get(MODULE_ID, "chatNotifyDuration")) || 20;
 
   document.body.classList.toggle("tst-horizontal-scenes", Boolean(horizontalScenes));
   document.body.classList.toggle("tst-bottom-notifications", Boolean(bottomNotifications));
 
   const chatLogClass = foundry?.applications?.sidebar?.tabs?.ChatLog;
   if (chatLogClass) {
-    chatLogClass.NOTIFY_DURATION = bottomNotifications ? 20000 : defaultNotifyDuration;
+    chatLogClass.NOTIFY_DURATION = bottomNotifications ? notifySeconds * 1000 : defaultNotifyDuration;
   }
 }
 
@@ -260,6 +261,23 @@ Hooks.once("init", function () {
     hint: "Moves notifications to the bottom of the screen and extends chat notify duration",
     type: Boolean,
     default: true,
+    onChange: function () {
+      applyStyleToggles();
+    }
+  });
+
+  game.settings.register(MODULE_ID, "chatNotifyDuration", {
+    config: true,
+    scope: "world",
+    name: "Chat Notification Duration (Seconds)",
+    hint: "How long chat notifications stay visible when Bottom Notifications is enabled (default: 20s)",
+    type: Number,
+    range: {
+      min: 1,
+      max: 120,
+      step: 1
+    },
+    default: 20,
     onChange: function () {
       applyStyleToggles();
     }
