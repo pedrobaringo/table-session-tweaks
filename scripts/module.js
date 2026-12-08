@@ -147,6 +147,85 @@ async function dockCamerasForEveryone() {
   });
 }
 
+function resizeAllCameraPopouts(width) {
+  const parsedWidth = Number(width);
+  if (!Number.isFinite(parsedWidth) || parsedWidth <= 0) return;
+
+  const popouts = getCameraPopoutInstances();
+  if (!popouts.length) return;
+
+  for (const app of popouts) {
+    if (typeof app.setPosition === "function") {
+      app.setPosition({ width: parsedWidth, height: "auto" });
+    }
+
+    const el = app.element instanceof HTMLElement ? app.element : app.element?.[0];
+    if (el) {
+      el.style.width = `${parsedWidth}px`;
+      el.style.height = "auto";
+    }
+  }
+}
+
+async function promptResizeCameraPopouts() {
+  const popouts = getCameraPopoutInstances();
+  if (!popouts.length) {
+    ui.notifications?.warn("No popped-out camera boxes found. Pop out the cameras first.");
+    return;
+  }
+
+  const firstEl = popouts[0].element instanceof HTMLElement ? popouts[0].element : popouts[0].element?.[0];
+  const currentWidth = Math.round(
+    popouts[0].position?.width || firstEl?.getBoundingClientRect().width || 300
+  );
+
+  const content = `
+    <div class="form-group">
+      <label for="tst-camera-width">Camera Width (px)</label>
+      <div class="form-fields">
+        <input id="tst-camera-width" name="camWidth" type="number" min="80" max="2000" step="10" value="${currentWidth}" autofocus />
+      </div>
+    </div>
+  `;
+
+  const DialogV2 = foundry?.applications?.api?.DialogV2;
+  if (DialogV2) {
+    await DialogV2.prompt({
+      window: { title: "Set Pop-Out Camera Width" },
+      content,
+      ok: {
+        label: "Apply",
+        icon: "fa-solid fa-check",
+        callback: (event, button, dialog) => {
+          const root = dialog?.element || dialog;
+          const input = button?.form?.elements?.camWidth || root?.querySelector?.('input[name="camWidth"]');
+          resizeAllCameraPopouts(input?.value);
+        }
+      },
+      rejectClose: false
+    });
+    return;
+  }
+
+  // Fallback for v1 Dialog if needed
+  new Dialog({
+    title: "Set Pop-Out Camera Width",
+    content,
+    buttons: {
+      apply: {
+        icon: '<i class="fas fa-check"></i>',
+        label: "Apply",
+        callback: (html) => {
+          const root = html instanceof HTMLElement ? html : html?.[0];
+          const input = root?.querySelector('input[name="camWidth"]');
+          resizeAllCameraPopouts(input?.value);
+        }
+      }
+    },
+    default: "apply"
+  }).render(true);
+}
+
 function isTheatreCustomFontsEnabled() {
   try {
     return Boolean(game.settings.get(MODULE_ID, "enableTheatreCustomFonts"));
@@ -394,11 +473,22 @@ Hooks.on("getSceneControlButtons", (controls) => {
           dockAllCameraViews();
         }
       },
+      resizeCameras: {
+        name: "resizeCameras",
+        title: "Set Pop-Out Camera Width",
+        icon: "fa-solid fa-arrows-left-right",
+        order: 3,
+        button: true,
+        visible: true,
+        onChange: () => {
+          promptResizeCameraPopouts();
+        }
+      },
       popoutAllUsersCameras: {
         name: "popoutAllUsersCameras",
         title: "Pop-Out Cameras for All Users (GM)",
         icon: "fa-solid fa-users-viewfinder",
-        order: 3,
+        order: 4,
         button: true,
         visible: Boolean(game.user?.isGM),
         onChange: () => {
@@ -409,7 +499,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
         name: "dockAllUsersCameras",
         title: "Return Cameras to Bar for All Users (GM)",
         icon: "fa-solid fa-users-rectangle",
-        order: 4,
+        order: 5,
         button: true,
         visible: Boolean(game.user?.isGM),
         onChange: () => {
