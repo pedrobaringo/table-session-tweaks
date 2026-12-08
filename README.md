@@ -1,2 +1,50 @@
-# table-session-tweaks
+# Table & Session Tweaks
 
+A modular, GM-controlled collection of UI ergonomics and session quality-of-life tweaks for **Foundry VTT (v13–v14)**. Every feature can be individually toggled on or off by the GM in **Configure Settings → Module Settings**.
+
+---
+
+## Features
+
+* **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (`fa-video`) to the left scene controls bar for all users with quick actions to:
+  * **Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
+  * **Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
+  * **Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+* **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
+* **Bottom Notifications:** Moves toast notifications to the bottom of the screen and extends the chat notification display duration.
+* **AudioAlwaysOn:** Automatically sets WebRTC voice transmission mode to **Always On** when players join.
+* **Theatre Custom Fonts:** Injects custom fonts registered in Foundry VTT into the **Theatre** module's font list and configuration dropdowns *(recommended: [Theatre](https://foundryvtt.com/packages/theatre))*.
+
+---
+
+## Installation
+
+1. Open Foundry VTT and navigate to the **Add-on Modules** tab.
+2. Click **Install Module**.
+3. Paste the following URL into the **Manifest URL** field at the bottom:
+   ```text
+   [https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json](https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json)
+   ```
+4. Click **Install**, then enable **Table & Session Tweaks** inside your world under **Manage Modules**.
+
+---
+
+## Configuration
+
+All settings are **world-scoped** (controlled by the GM) under **Configure Settings → Module Settings → Table & Session Tweaks**:
+
+| Setting | Default | Description |
+| :--- | :---: | :--- |
+| **AudioAlwaysOn** | Enabled | Sets audio transmission mode to Always On. |
+| **Horizontal Scene Controls** | Enabled | Displays scene navigation horizontally instead of vertically. |
+| **Bottom Notifications** | Enabled | Moves notifications to the bottom of the screen and extends chat notify duration. |
+| **Theatre Custom Fonts** | Enabled | Injects Foundry custom fonts into Theatre. |
+| **Pop-Out Camera Buttons** | Enabled | Adds the **Cameras** category to the left toolbar to detach or re-dock camera boxes. |
+
+---
+
+## Compatibility & Author
+
+* **Foundry VTT:** Minimum `v13` | Verified `v14`
+* **Recommended Modules:** `theatre`
+* **Author:** Pedro Baringo ([@pedrobaringo](https://github.com/pedrobaringo))
