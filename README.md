@@ -7,9 +7,11 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 ## Features
 
 * **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (`fa-video`) to the left scene controls bar for all users with quick actions to:
-  * **Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
-  * **Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
-  * **Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+  * **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
+  * **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
+  * **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+    <img width="203" height="706" alt="image" src="https://github.com/user-attachments/assets/3f381329-52b7-4d17-8022-2d0f10ee6279" />
+
 * **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
 * **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
 * **Custom Chat Notification Duration:** Lets the GM configure how many seconds chat notification popups stay visible on screen (`1`–`120` seconds, defaulting to `20` seconds).
