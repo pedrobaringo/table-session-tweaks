@@ -10,6 +10,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
   * **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
   * **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
   * **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+
     <img width="203" height="706" alt="image" src="https://github.com/user-attachments/assets/3f381329-52b7-4d17-8022-2d0f10ee6279" />
 
 * **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
