@@ -6,7 +6,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 
 ## Features
 
-* **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (`fa-video`) to the left scene controls bar for all users with quick actions to:
+* **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (1) to the left scene controls bar for all users with quick actions to:
   * **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
   * **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
   * **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
