@@ -9,10 +9,11 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 - **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (1) to the left scene controls bar for all users with quick actions to:
   - **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
   - **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
-  - **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
-  - **5. Return Cameras to Bar for All Users (GM Only):** Broadcasts a socket event to dock all floating camera windows back into the camera bar across every connected player's screen simultaneously.
+  - **4. Set Pop-Out Camera Width:** Opens a prompt to enter a custom pixel width and resizes all popped-out camera windows to match.
+  - **5. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+  - **6. Return Cameras to Bar for All Users (GM Only):** Broadcasts a socket event to dock all floating camera windows back into the camera bar across every connected player's screen simultaneously.
 
-    <img width="207" height="743" alt="image" src="https://github.com/user-attachments/assets/2b665db5-ed86-4902-bcad-3589631cb508" />
+   <img width="179" height="551" alt="image" src="https://github.com/user-attachments/assets/d6134182-656d-468b-9703-8187afb3ab4e" />
 
 - **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
 - **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
@@ -45,7 +46,7 @@ All settings are **world-scoped** (controlled by the GM) under **Configure Setti
 | **Bottom Notifications** | Enabled | Moves notifications to the bottom of the screen and enables custom chat notification duration. |
 | **Chat Notification Duration (Seconds)** | `20` | How long chat notifications stay visible when **Bottom Notifications** is enabled (`1`–`120` seconds). |
 | **Theatre Custom Fonts** | Enabled | Injects Foundry custom fonts into Theatre. |
-| **Pop-Out Camera Buttons** | Enabled | Adds the **Cameras** category to the left toolbar to detach or re-dock camera boxes. |
+| **Pop-Out Camera Buttons** | Enabled | Adds the **Cameras** category to the left toolbar to detach, resize, or re-dock camera boxes. |
 
 ---
 
