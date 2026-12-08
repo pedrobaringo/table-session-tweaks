@@ -6,18 +6,19 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 
 ## Features
 
-* **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (1) to the left scene controls bar for all users with quick actions to:
-  * **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
-  * **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
-  * **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+- **Cameras Sidebar Category:** Adds a dedicated **Cameras** button (1) to the left scene controls bar for all users with quick actions to:
+  - **2. Pop-Out Camera Boxes:** Detaches all docked camera feeds into freely movable floating windows.
+  - **3. Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
+  - **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
+  - **5. Return Cameras to Bar for All Users (GM Only):** Broadcasts a socket event to dock all floating camera windows back into the camera bar across every connected player's screen simultaneously.
 
     <img width="203" height="706" alt="image" src="https://github.com/user-attachments/assets/3f381329-52b7-4d17-8022-2d0f10ee6279" />
 
-* **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
-* **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
-* **Custom Chat Notification Duration:** Lets the GM configure how many seconds chat notification popups stay visible on screen (`1`–`120` seconds, defaulting to `20` seconds).
-* **AudioAlwaysOn:** Automatically sets WebRTC voice transmission mode to **Always On** when players join.
-* **Theatre Custom Fonts:** Injects custom fonts registered in Foundry VTT into the **Theatre** module's font list and configuration dropdowns *(recommended: [Theatre](https://foundryvtt.com/packages/theatre))*.
+- **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
+- **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
+- **Custom Chat Notification Duration:** Lets the GM configure how many seconds chat notification popups stay visible on screen (`1`–`120` seconds, defaulting to `20` seconds).
+- **AudioAlwaysOn:** Automatically sets WebRTC voice transmission mode to **Always On** when players join.
+- **Theatre Custom Fonts:** Injects custom fonts registered in Foundry VTT into the **Theatre** module's font list and configuration dropdowns *(recommended: [Theatre](https://foundryvtt.com/packages/theatre))*.
 
 ---
 
@@ -27,7 +28,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 2. Click **Install Module**.
 3. Paste the following URL into the **Manifest URL** field at the bottom:
    ```text
-   https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json
+   [https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json](https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json)
    ```
 4. Click **Install**, then enable **Table & Session Tweaks** inside your world under **Manage Modules**.
 
@@ -50,6 +51,6 @@ All settings are **world-scoped** (controlled by the GM) under **Configure Setti
 
 ## Compatibility & Author
 
-* **Foundry VTT:** Minimum `v13` | Verified `v14`
-* **Recommended Modules:** `theatre`
-* **Author:** Pedro Baringo ([@pedrobaringo](https://github.com/pedrobaringo))
+- **Foundry VTT:** Minimum `v13` | Verified `v14`
+- **Recommended Modules:** `theatre`
+- **Author:** Pedro Baringo ([@pedrobaringo](https://github.com/pedrobaringo))
