@@ -1,0 +1,22 @@
+body.tst-horizontal-scenes #scene-navigation {
+	flex: 0 0;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+body.tst-horizontal-scenes #scene-navigation #scene-navigation-expand {
+    position: relative;
+}
+body.tst-bottom-notifications #notifications {
+	top:unset;
+	bottom:10vh;
+}
+body.tst-horizontal-scenes #scene-navigation-inactive li{
+  width:fit-content;
+}
+body.tst-horizontal-scenes #scene-navigation-inactive {
+  display: flex;
+    width: 75vw;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
