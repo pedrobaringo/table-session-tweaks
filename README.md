@@ -24,7 +24,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 2. Click **Install Module**.
 3. Paste the following URL into the **Manifest URL** field at the bottom:
    ```text
-   [https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json](https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json)
+   https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json
    ```
 4. Click **Install**, then enable **Table & Session Tweaks** inside your world under **Manage Modules**.
 
