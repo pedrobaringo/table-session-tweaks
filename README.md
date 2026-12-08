@@ -1,6 +1,6 @@
 # Table & Session Tweaks
 
-A modular, GM-controlled collection of UI ergonomics and session quality-of-life tweaks for **Foundry VTT (v13–v14)**. Every feature can be individually toggled on or off by the GM in **Configure Settings → Module Settings**.
+A modular, GM-controlled collection of UI ergonomics and session quality-of-life tweaks for **Foundry VTT (v13–v14)**. Every feature can be individually toggled or adjusted by the GM in **Configure Settings → Module Settings**.
 
 ---
 
@@ -11,7 +11,8 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
   * **Return Cameras to Bar:** Docks all floating camera windows back into the camera bar.
   * **Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
 * **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
-* **Bottom Notifications:** Moves toast notifications to the bottom of the screen and extends the chat notification display duration.
+* **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
+* **Custom Chat Notification Duration:** Lets the GM configure how many seconds chat notification popups stay visible on screen (`1`–`120` seconds, defaulting to `20` seconds).
 * **AudioAlwaysOn:** Automatically sets WebRTC voice transmission mode to **Always On** when players join.
 * **Theatre Custom Fonts:** Injects custom fonts registered in Foundry VTT into the **Theatre** module's font list and configuration dropdowns *(recommended: [Theatre](https://foundryvtt.com/packages/theatre))*.
 
@@ -23,7 +24,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
 2. Click **Install Module**.
 3. Paste the following URL into the **Manifest URL** field at the bottom:
    ```text
-   https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json
+   [https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json](https://github.com/pedrobaringo/table-session-tweaks/releases/latest/download/module.json)
    ```
 4. Click **Install**, then enable **Table & Session Tweaks** inside your world under **Manage Modules**.
 
@@ -37,7 +38,8 @@ All settings are **world-scoped** (controlled by the GM) under **Configure Setti
 | :--- | :---: | :--- |
 | **AudioAlwaysOn** | Enabled | Sets audio transmission mode to Always On. |
 | **Horizontal Scene Controls** | Enabled | Displays scene navigation horizontally instead of vertically. |
-| **Bottom Notifications** | Enabled | Moves notifications to the bottom of the screen and extends chat notify duration. |
+| **Bottom Notifications** | Enabled | Moves notifications to the bottom of the screen and enables custom chat notification duration. |
+| **Chat Notification Duration (Seconds)** | `20` | How long chat notifications stay visible when **Bottom Notifications** is enabled (`1`–`120` seconds). |
 | **Theatre Custom Fonts** | Enabled | Injects Foundry custom fonts into Theatre. |
 | **Pop-Out Camera Buttons** | Enabled | Adds the **Cameras** category to the left toolbar to detach or re-dock camera boxes. |
 
