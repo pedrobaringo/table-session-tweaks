@@ -12,7 +12,7 @@ A modular, GM-controlled collection of UI ergonomics and session quality-of-life
   - **4. Pop-Out Cameras for All Users (GM Only):** Broadcasts a socket event to detach active camera boxes across every connected player's screen simultaneously.
   - **5. Return Cameras to Bar for All Users (GM Only):** Broadcasts a socket event to dock all floating camera windows back into the camera bar across every connected player's screen simultaneously.
 
-    <img width="203" height="706" alt="image" src="https://github.com/user-attachments/assets/3f381329-52b7-4d17-8022-2d0f10ee6279" />
+    <img width="207" height="743" alt="image" src="https://github.com/user-attachments/assets/2b665db5-ed86-4902-bcad-3589631cb508" />
 
 - **Horizontal Scene Controls:** Displays the top scene navigation bar horizontally instead of stacking vertically.
 - **Bottom Notifications:** Moves toast notifications to the bottom of the screen.
