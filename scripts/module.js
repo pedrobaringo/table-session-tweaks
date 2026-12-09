@@ -1,6 +1,88 @@
 const MODULE_ID = "table-session-tweaks";
 const SOCKET_NAME = `module.${MODULE_ID}`;
 let defaultNotifyDuration = 20000;
+const recentControlActions = new Map();
+
+// Foundry core canvas-dependent control categories that should remain locked without a canvas
+const CORE_CANVAS_CONTROLS = new Set([
+  "tokens",
+  "token",
+  "measure",
+  "templates",
+  "tiles",
+  "drawings",
+  "walls",
+  "lighting",
+  "sounds",
+  "regions",
+  "notes"
+]);
+
+function runControlActionOnce(actionKey, fn) {
+  const now = Date.now();
+  const lastRun = recentControlActions.get(actionKey) || 0;
+  if (now - lastRun < 150) return;
+  recentControlActions.set(actionKey, now);
+  return fn();
+}
+
+function isCanvasInactive() {
+  try {
+    return !canvas?.scene || Boolean(game.settings.get("core", "noCanvas"));
+  } catch (e) {
+    return !canvas?.scene;
+  }
+}
+
+function isNoCanvasUnlockEnabled() {
+  try {
+    return Boolean(game.settings.get(MODULE_ID, "enableNoCanvasModuleControls"));
+  } catch (e) {
+    return true;
+  }
+}
+
+function isThirdPartyControl(controlName) {
+  if (!controlName) return false;
+  return !CORE_CANVAS_CONTROLS.has(controlName);
+}
+
+function getAllControlConfigs() {
+  const controls = ui.controls?.controls;
+  if (!controls) return {};
+  if (Array.isArray(controls)) {
+    const map = {};
+    for (const c of controls) {
+      if (c?.name) map[c.name] = c;
+    }
+    return map;
+  }
+  return controls;
+}
+
+function executeToolCallback(controlName, toolName) {
+  const controlsMap = getAllControlConfigs();
+  const control = controlsMap[controlName];
+  if (!control?.tools) return;
+
+  const tool = Array.isArray(control.tools)
+    ? control.tools.find((t) => t?.name === toolName)
+    : control.tools[toolName];
+
+  if (!tool) return;
+
+  return runControlActionOnce(`${controlName}:${toolName}`, () => {
+    if (tool.toggle) {
+      tool.active = !tool.active;
+    }
+    if (typeof tool.onChange === "function") {
+      return tool.onChange(new Event("click"), tool.active);
+    }
+    if (typeof tool.onClick === "function") {
+      return tool.onClick(new Event("click"));
+    }
+  });
+}
 
 function applyStyleToggles() {
   const horizontalScenes = game.settings.get(MODULE_ID, "enableHorizontalScenes");
@@ -226,6 +308,14 @@ async function promptResizeCameraPopouts() {
   }).render(true);
 }
 
+const CAMERA_TOOL_HANDLERS = {
+  popoutCameras: () => runControlActionOnce("cameras:popoutCameras", popoutAllCameraViews),
+  dockCameras: () => runControlActionOnce("cameras:dockCameras", dockAllCameraViews),
+  resizeCameras: () => runControlActionOnce("cameras:resizeCameras", promptResizeCameraPopouts),
+  popoutAllUsersCameras: () => runControlActionOnce("cameras:popoutAllUsersCameras", popoutCamerasForEveryone),
+  dockAllUsersCameras: () => runControlActionOnce("cameras:dockAllUsersCameras", dockCamerasForEveryone)
+};
+
 function isTheatreCustomFontsEnabled() {
   try {
     return Boolean(game.settings.get(MODULE_ID, "enableTheatreCustomFonts"));
@@ -313,10 +403,6 @@ function injectFontsIntoTheatreUI(app, html) {
 }
 
 Hooks.once("init", function () {
-  //CONFIG.debug.hooks=true
-  //versionChangesPopup();
-  //_addChatListeners();
-
   const chatLogClass = foundry?.applications?.sidebar?.tabs?.ChatLog;
   if (chatLogClass?.NOTIFY_DURATION !== undefined) {
     defaultNotifyDuration = chatLogClass.NOTIFY_DURATION;
@@ -388,11 +474,23 @@ Hooks.once("init", function () {
     config: true,
     scope: "world",
     name: "Pop-Out Camera Buttons",
-    hint: "Adds a Cameras category to the left toolbar to detach or re-dock camera boxes",
+    hint: "Adds a Cameras category to the left toolbar to detach, resize, or re-dock camera boxes",
     type: Boolean,
     default: true,
     onChange: function () {
-      ui.controls?.render();
+      ui.controls?.render({ force: true });
+    }
+  });
+
+  game.settings.register(MODULE_ID, "enableNoCanvasModuleControls", {
+    config: true,
+    scope: "world",
+    name: "Unlock Module Sidebar Controls Without Canvas",
+    hint: "Allows Cameras and third-party module sidebar icons to be used even when no scene is active or the canvas is disabled",
+    type: Boolean,
+    default: true,
+    onChange: function () {
+      ui.controls?.render({ force: true });
     }
   });
 });
@@ -410,6 +508,11 @@ Hooks.once("ready", async function () {
       dockAllCameraViews();
     }
   });
+
+  // Ensure SceneControls renders even when no scene is active or canvas is disabled
+  if (isCanvasInactive() && isNoCanvasUnlockEnabled()) {
+    ui.controls?.render({ force: true });
+  }
 
   if (!isTheatreCustomFontsEnabled()) return;
 
@@ -458,9 +561,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
         order: 1,
         button: true,
         visible: true,
-        onChange: () => {
-          popoutAllCameraViews();
-        }
+        onChange: CAMERA_TOOL_HANDLERS.popoutCameras
       },
       dockCameras: {
         name: "dockCameras",
@@ -469,9 +570,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
         order: 2,
         button: true,
         visible: true,
-        onChange: () => {
-          dockAllCameraViews();
-        }
+        onChange: CAMERA_TOOL_HANDLERS.dockCameras
       },
       resizeCameras: {
         name: "resizeCameras",
@@ -480,9 +579,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
         order: 3,
         button: true,
         visible: true,
-        onChange: () => {
-          promptResizeCameraPopouts();
-        }
+        onChange: CAMERA_TOOL_HANDLERS.resizeCameras
       },
       popoutAllUsersCameras: {
         name: "popoutAllUsersCameras",
@@ -491,9 +588,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
         order: 4,
         button: true,
         visible: Boolean(game.user?.isGM),
-        onChange: () => {
-          popoutCamerasForEveryone();
-        }
+        onChange: CAMERA_TOOL_HANDLERS.popoutAllUsersCameras
       },
       dockAllUsersCameras: {
         name: "dockAllUsersCameras",
@@ -502,23 +597,91 @@ Hooks.on("getSceneControlButtons", (controls) => {
         order: 5,
         button: true,
         visible: Boolean(game.user?.isGM),
-        onChange: () => {
-          dockCamerasForEveryone();
-        }
+        onChange: CAMERA_TOOL_HANDLERS.dockAllUsersCameras
       }
     }
   };
 });
 
 Hooks.on("renderSceneControls", (app, html) => {
-  const activeControl = app?.control?.name || ui.controls?.control?.name;
-  if (activeControl !== "cameras") return;
+  const root = (html instanceof HTMLElement ? html : html?.[0]) || document.getElementById("scene-controls");
+  if (!root) return;
 
-  const root = html instanceof HTMLElement ? html : html?.[0] || document.getElementById("scene-controls-tools");
-  const dummyTool = root?.querySelector('#scene-controls-tools [data-tool="select"], [data-tool="select"]');
-  if (dummyTool) {
-    const item = dummyTool.closest("li") || dummyTool;
-    item.style.display = "none";
+  const noCanvasOrScene = isCanvasInactive() && isNoCanvasUnlockEnabled();
+  const activeControl = app?.control?.name || ui.controls?.control?.name || ui.controls?.tabGroups?.controls;
+
+  // 1. Unlock all non-core (third-party & Cameras) control categories when no scene/canvas is active
+  if (noCanvasOrScene) {
+    root.style.pointerEvents = "auto";
+
+    const controlButtons = root.querySelectorAll("[data-control]");
+    for (const controlBtn of controlButtons) {
+      const controlName = controlBtn.dataset.control;
+      if (!isThirdPartyControl(controlName)) continue;
+
+      controlBtn.removeAttribute("disabled");
+      controlBtn.classList.remove("disabled");
+      controlBtn.style.pointerEvents = "auto";
+      controlBtn.style.opacity = "1";
+
+      // Fallback tab switcher if Foundry blocks layer changes without an active scene
+      if (controlBtn.dataset.tstBound !== "true") {
+        controlBtn.dataset.tstBound = "true";
+        controlBtn.addEventListener("click", () => {
+          setTimeout(() => {
+            const current = ui.controls?.control?.name || ui.controls?.tabGroups?.controls;
+            if (current !== controlName && ui.controls) {
+              if (ui.controls.tabGroups) ui.controls.tabGroups.controls = controlName;
+              if (typeof ui.controls.activate === "function") {
+                ui.controls.activate({ control: controlName });
+              }
+              ui.controls.render({ force: true });
+            }
+          }, 0);
+        });
+      }
+    }
+  }
+
+  // 2. Hide the dummy pointer tool inside our Cameras category
+  if (activeControl === "cameras") {
+    const dummyTool = root.querySelector('#scene-controls-tools [data-tool="select"], [data-tool="select"]');
+    if (dummyTool) {
+      const item = dummyTool.closest("li") || dummyTool;
+      item.style.display = "none";
+    }
+  }
+
+  // 3. Unlock and bind fallback click handlers on all sub-tools of any active third-party category
+  if (noCanvasOrScene && isThirdPartyControl(activeControl)) {
+    const toolsContainer = root.querySelector("#scene-controls-tools") || document.getElementById("scene-controls-tools");
+    if (toolsContainer) {
+      toolsContainer.style.pointerEvents = "auto";
+    }
+
+    const toolButtons = root.querySelectorAll("[data-tool]");
+    for (const toolBtn of toolButtons) {
+      const toolName = toolBtn.dataset.tool;
+      if (!toolName || (activeControl === "cameras" && toolName === "select")) continue;
+
+      toolBtn.removeAttribute("disabled");
+      toolBtn.classList.remove("disabled");
+      toolBtn.style.pointerEvents = "auto";
+      toolBtn.style.opacity = "1";
+
+      if (toolBtn.dataset.tstBound !== "true") {
+        toolBtn.dataset.tstBound = "true";
+        toolBtn.addEventListener("click", () => {
+          if (activeControl === "cameras" && CAMERA_TOOL_HANDLERS[toolName]) {
+            CAMERA_TOOL_HANDLERS[toolName]();
+          } else {
+            executeToolCallback(activeControl, toolName);
+          }
+          // Re-render to reflect toggle state changes if the tool is a toggle button
+          ui.controls?.render({ force: true });
+        });
+      }
+    }
   }
 });
 
